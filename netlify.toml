@@ -1,0 +1,6 @@
+# ====== Netlify Configuration ======
+# Moka Store - متجر فايف ام
+
+[build]
+  publish = "."
+  command = ""

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإدارة | Moka Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- ====== LOGIN SCREEN ====== -->
+  <div id="adminLogin" class="admin-login">
+    <div class="login-box">
+      <div class="login-logo"><i class="fa-solid fa-shield-halved"></i></div>
+      <h1>Moka Store</h1>
+      <p>لوحة إدارة المتجر</p>
+      <input type="text" id="adminLoginUser" placeholder="اسم المستخدم">
+      <input type="password" id="adminLoginPass" placeholder="كلمة المرور">
+      <p class="login-msg" id="adminLoginMsg"></p>
+      <button class="btn-login" onclick="adminLogin()"><i class="fa-solid fa-unlock-keyhole"></i> دخول</button>
+      <div class="divider"><span>أو الدخول كمالك عبر جوجل</span></div>
+      <div id="googleAdminBtn" class="google-btn-wrap"></div>
+      <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-right"></i> العودة للمتجر</a>
+    </div>
+  </div>
+
+  <!-- ====== DASHBOARD ====== -->
+  <div id="adminDash" class="admin-dash" style="display:none;">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="crown-badge"><i class="fa-solid fa-crown"></i></span>
+        <div class="logo-text"><span class="logo-title">Moka <b>Admin</b></span><span class="logo-sub">لوحة التحكم</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview" onclick="switchTab('overview',this)"><i class="fa-solid fa-table-cells-large"></i><span>نظرة عامة</span></button>
+        <button class="nav-item" data-tab="products" onclick="switchTab('products',this)"><i class="fa-solid fa-box"></i><span>المنتجات</span></button>
+        <button class="nav-item" data-tab="orders" onclick="switchTab('orders',this)"><i class="fa-solid fa-file-invoice"></i><span>الطلبات</span></button>
+        <button class="nav-item" data-tab="users" onclick="switchTab('users',this)"><i class="fa-solid fa-user-plus"></i><span>العملاء</span></button>
+        <button class="nav-item" data-tab="messages" onclick="switchTab('messages',this)"><i class="fa-solid fa-envelope"></i><span>الرسائل</span></button>
+        <button class="nav-item" data-tab="settings" onclick="switchTab('settings',this)"><i class="fa-solid fa-shield-halved"></i><span>الإعدادات</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="nav-item" onclick="logoutAdmin()"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>خروج</span></button>
+        <a class="nav-item" href="index.html" onclick="goToStore();return false;"><i class="fa-solid fa-store"></i><span>المتجر</span></a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="brand-block">
+          <span class="crown-badge"><i class="fa-solid fa-crown"></i></span>
+          <div>
+            <div class="brand-name">Moka Store</div>
+            <div class="brand-desc">لوحة إدارة المتجر</div>
+          </div>
+        </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="globalSearch" placeholder="ابحث في اللوحة..." oninput="adminSearch(this.value)">
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="topbar-store-btn" onclick="goToStore();return false;"><i class="fa-solid fa-store"></i> <span>المتجر</span></a>
+          <div class="topbar-user"><i class="fa-solid fa-user-shield"></i> <span id="topbarName">المدير</span></div>
+        </div>
+      </header>
+
+      <div class="page-title-block">
+        <h1 id="tabTitle">نظرة عامة</h1>
+        <p class="page-sub">إدارة ومتابعة كل جوانب المتجر من مكان واحد</p>
+      </div>
+
+      <section class="tab-panel active" id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+            <div><h3 id="ovProducts">0</h3><span>إجمالي المنتجات</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-file-invoice"></i></div>
+            <div><h3 id="ovOrders">0</h3><span>إجمالي الطلبات</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-wave-square"></i></div>
+            <div><h3 id="ovRevenue">0 ر.س</h3><span>إجمالي الإيرادات</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div><h3 id="ovUsers">0</h3><span>العملاء</span></div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="panel">
+            <div class="panel-head"><h3><i class="fa-solid fa-clock-rotate-left"></i> أحدث الطلبات</h3></div>
+            <div id="ovRecentOrders" class="recent-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3><i class="fa-solid fa-activity"></i> الأداء</h3></div>
+            <div class="status-chips">
+              <div class="chip"><span>قيد الانتظار</span><b id="ovPending">0</b></div>
+              <div class="chip"><span>مكتمل</span><b id="ovCompleted">0</b></div>
+              <div class="chip"><span>ملغي</span><b id="ovCancelled">0</b></div>
+              <div class="chip"><span>قيد المعالجة</span><b id="ovProcessing">0</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-products">
+        <div class="panel-head panel-head-ext">
+          <h3><i class="fa-solid fa-box"></i> إدارة المنتجات</h3>
+          <button class="btn-add" data-add-product onclick="openProductForm()"><i class="fa-solid fa-plus"></i> إضافة منتج</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>مميز</th><th>إجراءات</th></tr></thead>
+            <tbody id="productsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-orders">
+        <div class="panel-head panel-head-ext">
+          <h3><i class="fa-solid fa-file-invoice"></i> إدارة الطلبات</h3>
+        </div>
+        <div class="orders-board">
+          <div class="board-col">
+            <div class="board-head pending">قيد الانتظار</div>
+            <div id="boardPending" class="board-list"></div>
+          </div>
+          <div class="board-col">
+            <div class="board-head processing">قيد المعالجة</div>
+            <div id="boardProcessing" class="board-list"></div>
+          </div>
+          <div class="board-col">
+            <div class="board-head completed">مكتملة</div>
+            <div id="boardCompleted" class="board-list"></div>
+          </div>
+          <div class="board-col">
+            <div class="board-head cancelled">ملغية</div>
+            <div id="boardCancelled" class="board-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-users">
+        <div class="panel-head"><h3><i class="fa-solid fa-users"></i> العملاء المسجلون</h3></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>اسم المستخدم</th><th>البريد</th><th>عدد الطلبات</th><th>إجمالي المشتريات</th></tr></thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-messages">
+        <div class="panel-head"><h3><i class="fa-solid fa-envelope"></i> رسائل العملاء</h3></div>
+        <div id="messagesList" class="messages-list"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-settings">
+        <div class="panel-head"><h3><i class="fa-solid fa-gear"></i> الإعدادات</h3></div>
+        <div class="settings-box">
+          <h4>تغيير كلمة مرور المدير</h4>
+          <input type="password" id="newAdminPass" placeholder="كلمة المرور الجديدة">
+          <input type="password" id="newAdminPass2" placeholder="تأكيد كلمة المرور">
+          <button class="btn-add" onclick="changeAdminPass()"><i class="fa-solid fa-key"></i> حفظ كلمة المرور</button>
+          <p class="login-msg" id="passMsg"></p>
+        </div>
+        <div class="settings-box" style="margin-top:20px;">
+          <h4>بيانات المتجر</h4>
+          <p style="color:var(--text-dim);font-size:14px;margin-bottom:16px;">هذه نسخة تجريبية تعتمد على التخزين المحلي (localStorage). جميع البيانات تُحفظ في المتصفح.</p>
+          <button class="btn-danger-txt" onclick="resetStore()"><i class="fa-solid fa-trash"></i> إعادة تعيين المتجر للوضع الافتراضي</button>
+        </div>
+        <div class="settings-box" style="margin-top:20px;">
+          <h4><i class="fa-solid fa-user-shield"></i> إدارة الأدمنز</h4>
+          <p style="color:var(--text-dim);font-size:14px;margin-bottom:14px;">أدخل إيميل العضو وحدّد رتبته (يجب أن يكون مسجّلاً في المتجر).</p>
+          <label class="settings-label">البريد الإلكتروني</label>
+          <input type="email" id="adminPick" class="settings-select" placeholder="admin@example.com">
+          <label class="settings-label">الرتبة</label>
+          <select id="adminPickRole" class="settings-select">
+            <option value="supervisor">سوبر فايزر (كل الصلاحيات عدا التسعير/إضافة المنتجات)</option>
+            <option value="admin" selected>أدمن (يشاهد الطلبات فقط)</option>
+          </select>
+          <div class="admin-btns">
+            <button class="btn-add" onclick="addAdminFromUsers()"><i class="fa-solid fa-user-plus"></i> إضافة المدير</button>
+          </div>
+          <div id="adminsList" class="admins-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ====== PRODUCT FORM MODAL ====== -->
+  <div class="modal-overlay" id="productFormModal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeProductForm()"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="productFormTitle">إضافة منتج جديد</h3>
+      <input type="hidden" id="pfId">
+      <label>اسم المنتج</label>
+      <input type="text" id="pfName" placeholder="اسم المنتج">
+      <label>التصنيف</label>
+      <input type="text" id="pfCategory" placeholder="مثال: سكربتات">
+      <label>السعر (ر.س)</label>
+      <input type="number" id="pfPrice" placeholder="0">
+      <label>المخزون</label>
+      <input type="number" id="pfStock" placeholder="0">
+      <label>الأيقونة (اسم Font Awesome)</label>
+      <input type="text" id="pfIcon" placeholder="fa-car">
+      <label>الوصف</label>
+      <textarea id="pfDesc" rows="3" placeholder="وصف المنتج"></textarea>
+      <label>المميزات (مفصولة بفاصلة)</label>
+      <input type="text" id="pfFeatures" placeholder="ميزة 1, ميزة 2">
+      <label><input type="checkbox" id="pfFeatured"> منتج مميز</label>
+      <button class="btn-save" onclick="saveProduct()"><i class="fa-solid fa-floppy-disk"></i> حفظ المنتج</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

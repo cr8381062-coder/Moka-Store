@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moka Store | متجر فايف ام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="showPage('home');return false;">
+        <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="logo-text">
+          <span class="logo-title">Moka <b>Store</b></span>
+          <span class="logo-sub">متجر فايف ام</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" data-page="home" onclick="showPage('home');return false;" class="active">الرئيسية</a></li>
+        <li><a href="#" data-page="shop" onclick="showPage('shop');return false;">المتجر</a></li>
+        <li><a href="#" data-page="orders" onclick="showPage('orders');return false;">طلباتي</a></li>
+        <li><a href="#" data-page="contact" onclick="showPage('contact');return false;">تواصل معنا</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#" class="cart-btn" onclick="openCart();return false;">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <div id="authArea"></div>
+        <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main>
+
+    <!-- HOME -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <span class="hero-badge"><i class="fa-solid fa-bolt"></i> أفضل منتجات فايف ام</span>
+          <h1>مرحباً بك في <span>Moka Store</span></h1>
+          <p>ملفات سيرفرات فايف ام، سكربتات، إضافات، وكل ما تحتاجه لسيرفرك — بجودة عالية وبأسعار منافسة وتحديثات مستمرة.</p>
+          <div class="hero-buttons">
+            <a href="#" class="btn btn-primary" onclick="showPage('shop');return false;"><i class="fa-solid fa-store"></i> تسوق الآن</a>
+            <a href="#" class="btn btn-outline" onclick="showPage('contact');return false;"><i class="fa-solid fa-headset"></i> تواصل معنا</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><h3 id="statProducts">0</h3><span>منتج</span></div>
+          <div class="stat"><h3 id="statOrders">0</h3><span>طلب</span></div>
+          <div class="stat"><h3>24/7</h3><span>دعم</span></div>
+          <div class="stat"><h3>100%</h3><span>ضمان</span></div>
+        </div>
+      </div>
+
+      <div class="features container">
+        <div class="feature-card">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3>جودة مضمونة</h3>
+          <p>ملفات وسكربتات مجربة ومضمونة 100%</p>
+        </div>
+        <div class="feature-card">
+          <i class="fa-solid fa-bolt"></i>
+          <h3>تسليم فوري</h3>
+          <p>وصول فوري للملفات بعد الدفع</p>
+        </div>
+        <div class="feature-card">
+          <i class="fa-solid fa-rotate"></i>
+          <h3>تحديثات مستمرة</h3>
+          <p>تحديثات مجانية للمنتجات</p>
+        </div>
+        <div class="feature-card">
+          <i class="fa-solid fa-headset"></i>
+          <h3>دعم فني</h3>
+          <p>فريق دعم جاهز لمساعدتك 24/7</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <h2>أحدث المنتجات</h2>
+          <a href="#" onclick="showPage('shop');return false;">عرض الكل <i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+        <div class="products-grid" id="featuredProducts"></div>
+      </div>
+
+      <div class="how-to container section">
+        <div class="section-head"><h2>كيف تعمل العملية؟</h2></div>
+        <div class="steps">
+          <div class="step"><span>1</span><h4>اختر المنتج</h4><p>تصفح المتجر واختر ما يناسبك</p></div>
+          <div class="step"><span>2</span><h4>أضف للسلة</h4><p>أضف المنتجات إلى سلة المشتريات</p></div>
+          <div class="step"><span>3</span><h4>ادفع</h4><p>أكمل عملية الدفع بأمان</p></div>
+          <div class="step"><span>4</span><h4>استلم</h4><p>احصل على ملفاتك فوراً</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="page-shop" class="page">
+      <div class="page-header">
+        <h1>المتجر</h1>
+        <p>تصفح جميع منتجاتنا</p>
+      </div>
+      <div class="container shop-layout">
+        <aside class="filter-sidebar" id="filterSidebar">
+          <h3>التصنيفات</h3>
+          <button class="filter-btn active" data-cat="all" onclick="filterShop('all',this)">الكل</button>
+          <div id="categoryFilter"></div>
+          <h3 style="margin-top:20px;">بحث</h3>
+          <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن منتج..." oninput="filterShop()">
+        </aside>
+        <div class="shop-main">
+          <div class="products-grid" id="allProducts"></div>
+          <p id="noProducts" class="no-products" style="display:none;">لا توجد منتجات حالياً.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="page-orders" class="page">
+      <div class="page-header">
+        <h1>طلباتي</h1>
+        <p>جميع طلباتك السابقة</p>
+      </div>
+      <div class="container">
+        <div id="ordersContent"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="page-contact" class="page">
+      <div class="page-header">
+        <h1>تواصل معنا</h1>
+        <p>نحن هنا لمساعدتك</p>
+      </div>
+      <div class="container contact-container">
+        <div class="contact-info">
+          <a href="https://discord.gg/qgETDPeRUc" target="_blank" class="contact-card"><i class="fa-brands fa-discord"></i><h4>ديسكورد</h4><p>انضم لسيرفرنا</p></a>
+          <div class="contact-card"><i class="fa-brands fa-telegram"></i><h4>تيليجرام</h4><p>@MokaStore</p></div>
+          <div class="contact-card"><i class="fa-brands fa-whatsapp"></i><h4>واتساب</h4><p>+966 500 000 000</p></div>
+          <div class="contact-card"><i class="fa-solid fa-envelope"></i><h4>البريد</h4><p>support@moka.store</p></div>
+        </div>
+        <form class="contact-form" onsubmit="sendMessage(event)">
+          <h3>أرسل لنا رسالة</h3>
+          <input type="text" id="msgName" placeholder="اسمك" required>
+          <input type="email" id="msgEmail" placeholder="بريدك الإلكتروني" required>
+          <textarea id="msgBody" placeholder="رسالتك..." rows="5" required></textarea>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> إرسال</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <div class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+          <div class="logo-text"><span class="logo-title">Moka <b>Store</b></span></div>
+        </div>
+        <p>مصدرك الموثوق لملفات وسكربتات فايف ام بجودة عالية وتحديثات مستمرة.</p>
+        <div class="socials">
+          <a href="https://discord.gg/qgETDPeRUc" target="_blank" title="ديسكورد"><i class="fa-brands fa-discord"></i></a>
+          <a href="#" title="تيليجرام"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" title="يوتيوب"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" title="تيك توك"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>روابط سريعة</h4>
+        <a href="#" onclick="showPage('home');return false;">الرئيسية</a>
+        <a href="#" onclick="showPage('shop');return false;">المتجر</a>
+        <a href="#" onclick="showPage('orders');return false;">طلباتي</a>
+        <a href="#" onclick="showPage('contact');return false;">تواصل معنا</a>
+      </div>
+      <div class="footer-links">
+        <h4>التصنيفات</h4>
+        <div id="footerCats"></div>
+      </div>
+      <div class="footer-note">
+        <h4>إشعار</h4>
+        <p>جميع المنتجات للاستخدام على خوادم فايف ام. يرجى احترام حقوق الملكية الفكرية.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Moka Store. جميع الحقوق محفوظة. <a href="#" onclick="openAdmin();return false;" style="opacity:.6;">Admin</a></p>
+    </div>
+  </footer>
+
+  <!-- ====== CART DRAWER ====== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-cart-shopping"></i> سلة المشتريات</h3>
+      <button class="close-btn" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>الإجمالي</span>
+        <strong id="cartTotal">0 ر.س</strong>
+      </div>
+      <button class="btn btn-primary w-100" onclick="proceedCheckout()"><i class="fa-solid fa-credit-card"></i> إتمام الشراء</button>
+    </div>
+  </aside>
+
+  <!-- ====== AUTH MODAL ====== -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal auth-modal" id="authModalBox">
+      <button class="close-btn" onclick="closeAuth()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-form="login" onclick="switchAuth('login',this)">تسجيل الدخول</button>
+        <button class="auth-tab" data-form="register" onclick="switchAuth('register',this)">حساب جديد</button>
+      </div>
+      <div id="loginForm" class="auth-form active">
+        <h3>مرحباً بعودتك!</h3>
+        <div id="googleBtn" class="google-btn-wrap"></div>
+        <div class="divider"><span>أو</span></div>
+        <input type="text" id="loginUser" placeholder="اسم المستخدم أو البريد">
+        <input type="password" id="loginPass" placeholder="كلمة المرور">
+        <button class="btn btn-primary w-100" onclick="handleLogin()">دخول</button>
+        <p class="form-msg" id="loginMsg"></p>
+      </div>
+      <div id="registerForm" class="auth-form">
+        <h3>أنشئ حسابك</h3>
+        <input type="text" id="regUser" placeholder="اسم المستخدم">
+        <input type="email" id="regEmail" placeholder="البريد الإلكتروني">
+        <input type="password" id="regPass" placeholder="كلمة المرور">
+        <input type="password" id="regPass2" placeholder="تأكيد كلمة المرور">
+        <button class="btn btn-primary w-100" onclick="handleRegister()">إنشاء حساب</button>
+        <p class="form-msg" id="regMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CHECKOUT MODAL ====== -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal checkout-modal" id="checkoutModalBox">
+      <button class="close-btn" onclick="closeCheckout()"><i class="fa-solid fa-xmark"></i></button>
+      <h3><i class="fa-solid fa-credit-card"></i> إتمام الطلب</h3>
+      <div id="checkoutSummary" class="checkout-summary"></div>
+      <form onsubmit="submitOrder(event)">
+        <label>طريقة الدفع</label>
+        <select id="payMethod" onchange="changePay()">
+          <option value="stc">تحويل STC Pay</option>
+          <option value="bank">تحويل بنكي</option>
+          <option value="paypal">PayPal</option>
+          <option value="card">بطاقة ائتمانية</option>
+        </select>
+        <div id="payFields"></div>
+        <label>أي معلومات إضافية (اختياري)</label>
+        <textarea id="orderNote" rows="2" placeholder="ملاحظات للطلب..."></textarea>
+        <button class="btn btn-primary w-100" type="submit"><i class="fa-solid fa-check-circle"></i> تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====== PRODUCT MODAL ====== -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal product-modal" id="productModalBox">
+      <button class="close-btn" onclick="closeProduct()"><i class="fa-solid fa-xmark"></i></button>
+      <div id="productContent"></div>
+    </div>
+  </div>
+
+  <!-- ====== PAYMENT SUCCESS MODAL ====== -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal success-modal">
+      <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <h3>تم الطلب بنجاح!</h3>
+      <p id="successMsg">شكراً لشرائك من متجرنا. سيتم إرسال الملفات إليك قريباً.</p>
+      <button class="btn btn-primary" onclick="closeSuccess()">حسناً</button>
+    </div>
+  </div>
+
+  <!-- ====== TOAST ====== -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ====== FLOATING DISCORD BUTTON ====== -->
+  <a href="https://discord.gg/qgETDPeRUc" target="_blank" class="discord-fab" title="انضم لديسكورد Moka Store">
+    <i class="fa-brands fa-discord"></i>
+  </a>
+
+  <!-- ====== ADMIN IMPORTS ====== -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
